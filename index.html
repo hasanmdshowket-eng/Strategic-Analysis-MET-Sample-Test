@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MET Sample Test Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #fdfbf7;
+            color: #1a202c;
+        }
+        
+        /* Custom Shapes and Gradients */
+        .academic-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .card-shadow:hover {
+            transform: translateY(-5px);
+        }
+
+        .gauge-container {
+            position: relative;
+            width: 200px;
+            height: 100px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .gauge-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 20px solid #e2e8f0;
+            border-bottom-color: transparent;
+            border-left-color: transparent;
+            transform: rotate(-45deg);
+        }
+
+        .gauge-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 20px solid #d97706; /* Amber-600 */
+            border-bottom-color: transparent;
+            border-left-color: transparent;
+            border-right-color: transparent;
+            transform: rotate(-45deg); /* Start */
+            animation: fillGauge 2s ease-out forwards;
+        }
+        
+        /* Rotate to 80% (approx 225deg range map) */
+        @keyframes fillGauge {
+            from { transform: rotate(135deg); } /* Hidden start */
+            to { transform: rotate(45deg); }    /* End position for 8/10 */
+        }
+
+        .ribbon {
+            width: 150px;
+            height: 150px;
+            overflow: hidden;
+            position: absolute;
+        }
+        .ribbon::before,
+        .ribbon::after {
+            position: absolute;
+            z-index: -1;
+            content: '';
+            display: block;
+            border: 5px solid #b91c1c;
+        }
+        .ribbon span {
+            position: absolute;
+            display: block;
+            width: 225px;
+            padding: 15px 0;
+            background-color: #b91c1c;
+            box-shadow: 0 5px 10px rgba(0,0,0,.1);
+            color: #fff;
+            font: 700 18px/1 'Times New Roman', serif;
+            text-shadow: 0 1px 1px rgba(0,0,0,.2);
+            text-transform: uppercase;
+            text-align: center;
+        }
+        .ribbon-top-right {
+            top: -10px;
+            right: -10px;
+        }
+        .ribbon-top-right::before,
+        .ribbon-top-right::after {
+            border-top-color: transparent;
+            border-right-color: transparent;
+        }
+        .ribbon-top-right::before {
+            top: 0;
+            left: 0;
+        }
+        .ribbon-top-right::after {
+            bottom: 0;
+            right: 0;
+        }
+        .ribbon-top-right span {
+            left: -25px;
+            top: 30px;
+            transform: rotate(45deg);
+        }
+
+        .step-connector {
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            height: 40px;
+            width: 2px;
+            background-color: #cbd5e1;
+            transform: translateX(-50%);
+        }
+        
+        .last-step .step-connector {
+            display: none;
+        }
+
+        /* Serif specifics */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: bold;
+            letter-spacing: -0.02em;
+        }
+        
+        .drop-cap::first-letter {
+            font-size: 3.5rem;
+            float: left;
+            margin-right: 0.5rem;
+            line-height: 0.8;
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-200">
+
+    <!-- Header Section -->
+    <header class="academic-header text-white pt-16 pb-24 px-4 text-center relative shadow-xl">
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-block border-b-4 border-amber-500 pb-2 mb-6">
+                <span class="text-amber-400 uppercase tracking-widest text-sm font-bold">University Entrance Preparation</span>
+            </div>
+            <h1 class="text-5xl md:text-6xl mb-6 text-shadow">Strategic Analysis: MET Sample Test</h1>
+            <p class="text-xl md:text-2xl text-blue-100 italic max-w-2xl mx-auto">
+                A critical review for Thai G12 students preparing for A-Level English (82), TGAT, and International Exams.
+            </p>
+        </div>
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-10 left-10 opacity-20 text-6xl"><i class="fas fa-university"></i></div>
+        <div class="absolute top-10 right-10 opacity-20 text-6xl"><i class="fas fa-graduation-cap"></i></div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 -mt-16 relative z-10 pb-20">
+        
+        <!-- The Verdict: Difficulty Gauge -->
+        <div class="bg-white rounded-lg p-8 card-shadow mb-12 text-center border-t-8 border-amber-500 relative overflow-hidden">
+             <div class="ribbon ribbon-top-right"><span>Level B2-C1</span></div>
+            
+            <h2 class="text-3xl text-slate-800 mb-2">Difficulty Assessment</h2>
+            <p class="text-slate-500 mb-6 italic">Benchmark against Global Standards</p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+                <div class="text-center">
+                    <div class="gauge-container mb-4">
+                        <div class="gauge-bg"></div>
+                        <div class="gauge-fill"></div>
+                        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 text-4xl font-bold text-slate-800">8/10</div>
+                    </div>
+                    <p class="font-bold text-amber-700 uppercase tracking-wide">High Intermediate to Advanced</p>
+                </div>
+                
+                <div class="text-left max-w-lg space-y-3">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                        <span class="text-lg">Exceeds typical secondary school curricula.</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                        <span class="text-lg">Contains <strong>C1-level</strong> Grammar (Inversion, Conditionals).</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                        <span class="text-lg">Requires academic inference & synthesis skills.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Section: Thai vs UK -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            
+            <!-- Thai University Column -->
+            <div class="bg-white p-8 rounded-lg card-shadow border-l-4 border-blue-600">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-2xl">
+                        <i class="fas fa-flag-th"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">Thai University Entrance</h3>
+                        <p class="text-sm text-slate-500 uppercase">TCAS: A-Level 82 & TGAT</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-blue-50 p-4 rounded border border-blue-100">
+                        <h4 class="font-bold text-blue-800 mb-2"><i class="fas fa-star text-amber-500 mr-2"></i>Relevance: Very High</h4>
+                        <p class="drop-cap text-slate-700 leading-relaxed">
+                            The Reading section is a "Gold Mine" for Thai exam prep. The dense, multi-text passages perfectly mirror the <strong>"Future Skills"</strong> sections of modern A-Level 82.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-blue-500 mt-1"></i>
+                            <span><strong>Matches Reading Volume:</strong> Builds stamina for the long Thai exams.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-blue-500 mt-1"></i>
+                            <span><strong>Question Styles:</strong> Inference, Main Idea, and Synthesis (e.g., Q90, Q100) are identical to TGAT1.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-exclamation-triangle text-amber-500 mt-1"></i>
+                            <span><strong>Gap:</strong> Lacks Thai-to-English translation and local cultural context found in TCAS.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- UK/International Column -->
+            <div class="bg-white p-8 rounded-lg card-shadow border-l-4 border-red-700">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-red-700 text-2xl">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800">International A-Levels</h3>
+                        <p class="text-sm text-slate-500 uppercase">Cambridge / Edexcel</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                     <div class="bg-red-50 p-4 rounded border border-red-100">
+                        <h4 class="font-bold text-red-800 mb-2"><i class="fas fa-layer-group text-red-500 mr-2"></i>Relevance: Foundational</h4>
+                        <p class="text-slate-700 leading-relaxed">
+                            While not a substitute for A-Level English Literature study, this test certifies the <strong>Academic English Proficiency</strong> required to understand Science, Business, or Math textbooks at the A-Level.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-red-500 mt-1"></i>
+                            <span><strong>Academic Vocabulary:</strong> Essential for writing essays in any subject (History, Sociology).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check text-red-500 mt-1"></i>
+                            <span><strong>Critical Thinking:</strong> Developing the ability to infer author purpose (Q74) is a key A-Level skill.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-times text-slate-400 mt-1"></i>
+                            <span><strong>Gap:</strong> Does not cover literary analysis (Shakespeare, Poetry) required for English Lit exams.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deep Dive: Grammar vs Reading -->
+        <h2 class="text-3xl text-center font-bold text-slate-800 mb-8">Content Deep Dive</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+            <div class="bg-slate-800 text-white p-6 rounded-lg relative overflow-hidden group">
+                <div class="absolute -right-6 -bottom-6 text-9xl text-slate-700 opacity-20 group-hover:rotate-12 transition-transform duration-500">
+                    <i class="fas fa-pencil-alt"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-amber-400 mb-4 border-b border-slate-600 pb-2">Grammar (Q51-70)</h3>
+                <p class="mb-4 text-slate-300">More structurally rigorous than typical school exams. Separates the top 10% of students.</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-700 p-3 rounded">
+                        <div class="text-xs text-amber-400 uppercase">Focus</div>
+                        <div class="font-bold">Inversion</div>
+                        <div class="text-xs text-slate-400">"Seldom does lightning..."</div>
+                    </div>
+                    <div class="bg-slate-700 p-3 rounded">
+                        <div class="text-xs text-amber-400 uppercase">Focus</div>
+                        <div class="font-bold">Conditionals</div>
+                        <div class="text-xs text-slate-400">3rd Conditional Usage</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-amber-700 text-white p-6 rounded-lg relative overflow-hidden group">
+                 <div class="absolute -right-6 -bottom-6 text-9xl text-amber-900 opacity-20 group-hover:scale-110 transition-transform duration-500">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-amber-200 mb-4 border-b border-amber-600 pb-2">Reading (Q71-100)</h3>
+                <p class="mb-4 text-amber-100">Academic breadth covering History, Science, and Sociology. Requires synthesis across multiple texts.</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-amber-800 p-3 rounded">
+                        <div class="text-xs text-amber-300 uppercase">Skill</div>
+                        <div class="font-bold">Synthesis</div>
+                        <div class="text-xs text-amber-200">Combining info from 3 sources</div>
+                    </div>
+                    <div class="bg-amber-800 p-3 rounded">
+                        <div class="text-xs text-amber-300 uppercase">Skill</div>
+                        <div class="font-bold">Inference</div>
+                        <div class="text-xs text-amber-200">Reading between lines</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strategic Action Plan -->
+        <div class="bg-white rounded-xl shadow-2xl p-8 border border-slate-200">
+            <h2 class="text-3xl font-bold text-slate-800 mb-10 text-center"><i class="fas fa-chess-knight text-blue-900 mr-3"></i>Strategic Action Plan</h2>
+            
+            <div class="relative max-w-3xl mx-auto">
+                <!-- Step 1 -->
+                <div class="flex gap-6 mb-8 relative">
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-blue-900 text-white flex items-center justify-center font-bold text-lg z-10 shadow-lg">1</div>
+                        <div class="h-full w-0.5 bg-slate-200 my-2"></div>
+                    </div>
+                    <div class="pb-8">
+                        <h4 class="text-xl font-bold text-blue-900">Diagnostic Phase (Months 1-2)</h4>
+                        <p class="text-slate-600">Use this MET paper to identify structural weaknesses. If scoring below 60%, return to B1 foundations. Focus on identifying why "distractor" answers were chosen.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex gap-6 mb-8 relative">
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-lg z-10 shadow-lg">2</div>
+                        <div class="h-full w-0.5 bg-slate-200 my-2"></div>
+                    </div>
+                    <div class="pb-8">
+                        <h4 class="text-xl font-bold text-blue-900">Simulate Pressure (Months 3-4)</h4>
+                        <p class="text-slate-600"><strong>Speed Drill:</strong> The paper allows 65 minutes. Reduce this to <span class="bg-red-100 text-red-800 px-2 py-0.5 rounded font-bold">35 minutes</span> for the reading section to match the intense speed requirements of Thai A-Level 82.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex gap-6 relative">
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-lg z-10 shadow-lg">3</div>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-amber-700">Cultural & Vocab Bridging</h4>
+                        <p class="text-slate-600">Extract Tier-2 academic vocabulary (e.g., <em>visceral, reminiscent, concede</em>). Supplement these Western texts with Thai-context academic articles to ensure cultural fluency.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 text-center border-t-4 border-amber-600">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="mb-4 font-serif italic text-lg text-slate-300">"Prove your English. Achieve your goals. Own your future."</p>
+            <p class="text-sm">Analysis based on MET Sample Test Vol 1001 • CEFR Aligned</p>
+            <div class="mt-8 flex justify-center gap-4 text-2xl">
+                <i class="fas fa-book"></i>
+                <i class="fas fa-pen-nib"></i>
+                <i class="fas fa-globe-asia"></i>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
